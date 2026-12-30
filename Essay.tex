@@ -1,0 +1,142 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\usepackage[margin=0.98in,top=1in,bottom=1in,headheight=16pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{773D78}
+\definecolor{ink}{HTML}{152944}
+\definecolor{rust}{HTML}{B34425}
+\color{ink}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\linespread{1.075}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries KAKEYA SETS}
+\fancyhead[R]{\sffamily\small JSP-000015\quad / \quad EXPOSITION}
+\fancyfoot[L]{\sffamily\small Yuqi Meng project \quad / \quad AI-assisted \quad / \quad v1.0.0}
+\fancyfoot[R]{\sffamily\small\thepage\enspace / \enspace 5}
+\newcommand{\stage}[2]{\clearpage{\color{accent}\sffamily\small\bfseries #1}\par\vspace{2pt}{\huge\bfseries #2}\par\medskip}
+\newcommand{\minor}[1]{\par\medskip{\sffamily\color{accent}\large\bfseries #1}\par}
+\newcommand{\boxx}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{12pt}\colorbox{accent!8}{\parbox{\dimexpr\linewidth-24pt\relax}{#1}}\endgroup\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={The set that fools every zoom},pdfauthor={Yuqi Meng project with ChatGPT}}
+\begin{document}
+{\color{accent}\sffamily\small\bfseries A MATHEMATICAL EXPERIMENT \quad / \quad 01}\par
+{\fontsize{24}{28}\selectfont\bfseries The set that fools every zoom}\par\medskip
+
+Can a countable set look one-dimensional at \emph{every} sufficiently fine resolution? Choose one pixel size for the whole screen. Count the occupied pixels. Repeat as you zoom. This experiment will lead us to the wrong answer about Hausdorff dimension for a very precise reason.
+
+\begin{center}
+\begin{tikzpicture}[x=20cm,y=.88cm]
+\foreach \k in {1,2,3,4}{
+\pgfmathsetmacro{\len}{pow(2,-\k)}
+\pgfmathtruncatemacro{\num}{min(128,pow(2,\k*\k-\k))}
+\node[left] at (-.008,-\k){$k=\k$};
+\draw[ink!20] (0,-\k)--(.5,-\k);
+\foreach \j in {0,...,\num}{\fill[accent] ({\j*\len/\num},-\k) circle (1.55pt);}
+\draw[rust] (\len,{-\k-.18})--(\len,{-\k+.18});
+}
+\node at (0,0){$0$};\node at (.25,0){$1/4$};\node at (.5,0){$1/2$};
+\end{tikzpicture}
+
+{\small Finite rows on the same axis. The last row is subsampled for drawing.}
+\end{center}
+
+\minor{The construction}
+For $k=1,2,\ldots$ let
+\[
+ F_k=\{j2^{-k^2}:j=0,1,\ldots,2^{k^2-k}\},\qquad F=\bigcup_{k\ge1}F_k.
+\]
+Row $k$ has length $2^{-k}$ but spacing $2^{-k^2}$. Each row is finite, so $F$ is countable. It is also compact. A convergent sequence of its points either has a subsequence in a finite collection of rows or visits rows of unbounded index. In the latter case a subsequence tends to zero, which belongs to $F$.
+
+\boxx{\textbf{Predict the reading.} The fourth row stops at $1/16$. At a pixel width of $2^{-16}$ it occupies $4097$ pixels by itself, including the right endpoint. At finer resolutions the fifth and later rows take over.}
+
+\stage{02 \quad / \quad ONE RULER}{The camera is never rescued}
+At depth $m\ge1$ use half-open bins $[j2^{-m},(j+1)2^{-m})$. Let $N_m$ count the bins meeting $F$. Set $k=\lceil\sqrt m\rceil$. Then $k\le m\le k^2$. Every pixel boundary from zero through $2^{-k}$ occurs in row $k$, since multiplying the index by $2^{k^2-m}$ turns the coarse coordinate into a fine one. Thus
+\[
+ 2^{m-k}+1\le N_m\le 2^m .
+\]
+The upper bound follows from $F\subset[0,1)$. Squeezing the logarithms proves
+\[
+ 1-\frac{\lceil\sqrt m\rceil}{m}\le\frac{\log_2 N_m}{m}\le1.
+\]
+Both lower and upper box dimension equal one. This dyadic count gives the usual box exponent because an interval of pixel length meets at most two bins, and any intermediate length is within a factor of two of a dyadic one.
+
+\minor{Now allow different rulers}
+Enumerate the distinct points as $x_1,x_2,\ldots$. For any $s>0$ and $\epsilon>0$, cover $x_j$ by an interval of length $(\epsilon 2^{-j})^{1/s}$. All lengths can be made smaller than a prescribed cutoff and
+\[
+ \sum_{j\ge1}(\mathrm{diam}\,I_j)^s=\epsilon .
+\]
+The $s$-dimensional Hausdorff measure is zero for every positive $s$. Hence $\dim_H F=0$. The points that make the box count large change with the measurement scale.
+
+\boxx{Lab.html goes beyond this lower bound. Rows from $k$ onward occupy no new bins outside the block already filled by row $k$. The lab counts the earlier rows exactly and shows the resulting exponent for each depth.}
+
+\stage{03 \quad / \quad MANY RULERS}{Follow a segment through a cover}
+A compact Kakeya set $E\subset\R^n$ contains a unit line segment in every direction. MathDB asks whether $\dim_H E=n$ for all $n\ge4$. A near-full count of equal-size boxes alone would leave precisely the gap on page two.
+
+Here is a proof of the dimension implication from a quantitative input. Let $K_\delta f(e)$ be the supremum of the averages of $|f|$ over all solid unit-length cylinders of radius $\delta$ parallel to $e$. We will use the following hypothesis for every $\epsilon>0$:
+\[
+ \|K_\delta f\|_{L^n(S^{n-1})}^n
+ \le C_\epsilon\delta^{-\epsilon}\|f\|_{L^n(\R^n)}^n,\qquad 0<\delta\le1.
+\]
+We need it only for indicators of finite unions of balls. This is the hard input. A fixed power of $\log(2/\delta)$ can be absorbed in $\delta^{-\epsilon}$.
+
+\minor{Sort the balls}
+Take a finite open-ball cover of $E$ of small radii. For $k\ge1$ sort the balls with $2^{-k-1}<r\le2^{-k}$ into group $k$. Write $\delta_k=2^{-k}$ and let $G_k$ be the union of balls with those same centres and radii $2\delta_k$. Let $M_k$ be the number of original balls in the group.
+
+On any segment in $E$ the lengths covered by the original groups sum to at least one, with overlaps allowed. Put
+\[
+ t_k=\frac{1}{2k(k+1)},\qquad \sum_{k\ge1}t_k=\tfrac12 .
+\]
+At least one group covers length at least $t_k$ on this particular segment. Each covered point brings with it an entire perpendicular disk of radius $\delta_k$ inside $G_k$, by the triangle inequality. Integrating the cross sections gives $K_{\delta_k}1_{G_k}(e)\ge t_k$.
+
+\stage{04 \quad / \quad THE COST}{Charge the directions to the balls}
+Let $A_k$ consist of the directions satisfying the last maximal-function inequality. The sets cover the sphere. They are measurable, since the cylinder averages vary continuously in the direction and centre and the supremum can use a countable dense set of centres. No simultaneous measurable selection of segments is required.
+
+Chebyshev's inequality and the assumed bound give
+\begin{align*}
+ \sigma(A_k)&\le t_k^{-n}\|K_{\delta_k}1_{G_k}\|_n^n\\
+ &\le C_\epsilon t_k^{-n}\delta_k^{-\epsilon}|G_k|\\
+ &\le C'_\epsilon k^{2n} M_k\,2^{-k(n-\epsilon)} .
+\end{align*}
+Choose any $0<s<n$ and set $\epsilon=(n-s)/2$. The factor $k^{2n}2^{-k(n-s)/2}$ is bounded uniformly over $k$. Summing yields
+\[
+ 0<\sigma(S^{n-1})\le C_{n,s}\sum_k M_k\,2^{-ks}
+ \le C_{n,s}\sum_B(\mathrm{diam}\,B)^s .
+\]
+The last inequality uses $2r>2^{-k}$ in group $k$. Each finite open-ball cover therefore has a positive lower cost independent of its finest scale.
+
+\minor{Does this include arbitrary covers?}
+Compactness reduces a countable open-ball cover to a finite one. An arbitrary covering set of positive diameter $d$ fits in an open ball of radius $2d$ around any of its points. Replace any singleton sets by balls of arbitrarily small summable $s$-cost. These changes lose only a constant factor and a removable error. Thus $\dim_H E\ge s$ for all $s<n$, giving equality with $n$.
+
+\boxx{The key is the polynomial price $k^{2n}$ for allowing the useful scale to depend on the direction. A positive margin in the dimension exponent absorbs the price.}
+
+\stage{05 \quad / \quad READ THE INPUT}{Where do tubes enter a wave proof?}
+The October 2026 OpenAI manuscript reports a logarithmic maximal inequality in Corollary 9.1. Its Section 9 passes from local smoothing to spherical extension, then converts cap estimates into tube information. This explains why the input on page three has a different origin from the covering argument.
+
+\minor{One mechanism you can verify}
+For complex values $z_1,\ldots,z_m$ assign independent random signs $\varepsilon_j$. Then
+\[
+ \mathbb E\left|\sum_j\varepsilon_j z_j\right|^2
+ =\sum_j |z_j|^2.
+\]
+Every cross term averages to zero. With wave packets from disjoint frequency caps, an individual packet is large along a corresponding tube. The identity explains how to see overlap even where a particular superposition cancels. The uniform analytic bounds, packet construction and duality in the cited argument are additional work.
+
+\minor{What this project verifies}
+The MathDB page displays a Lean-verified full-target submission. That record is distinct from the paper's exposition and from our work. Here \texttt{Lesson.lean} proves the pixel-index identity, finite telescoping budget, a threshold inequality, the exponent comparison and the fourth-row count. Pages three and four prove the conditional passage to dimension. We do not supply the maximal estimate or independently certify the full proof.
+
+\boxx{\textbf{Try a change.} If the row spacing were $2^{-2k}$, the guarantee on page two would have $k=\lceil m/2\rceil$. Its exponent would approach $1/2$ instead of one. Countability would still give Hausdorff dimension zero.}
+
+\minor{Sources and authorship}
+\small
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026}{\emph{Local smoothing for the Euclidean wave equation}} (2026), Section 9, Corollary 9.1. See the \href{https://github.com/Drag0ndddd1118/jsp-000015-formalization/tree/a42b115104902754c68ca30b94d6474aeed42852}{MathDB formalization submission} for a separate record of the full target. For background see K. Falconer, \emph{Fractal Geometry}, third edition, Chapters 2--3.
+
+\href{https://mathdb.com/p/icb91b80e66d}{MathDB problem and community submissions} \enspace $\cdot$ \enspace
+\href{https://github.com/YuqiM/Kakeya-Zoom/releases/tag/v1.0.0}{Fixed edition, film, lab and Lean source}
+
+Yuqi Meng initiated and directed this exposition project and publishes it under YuqiM. ChatGPT generated the mathematical exposition, examples, code, diagrams and film with synthetic narration. The checks concern this lesson only. No independent verification of the cited full proof, peer review or prize decision is implied. This entry seeks Exposition credit only.
+\end{document}

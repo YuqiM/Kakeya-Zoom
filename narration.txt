@@ -1,0 +1,16 @@
+Imagine a camera that counts how many pixels contain a point.
+At every fine enough zoom, our set looks almost one dimensional.
+Yet you could list every point, and its Hausdorff dimension is zero.
+Build the set from finite rows. Each row starts at zero.
+The next row is shorter, but the gaps shrink much faster.
+When the camera zooms in, a different row supplies the occupied pixels.
+Take pixels one sixty five thousand five hundred and thirty sixth of a unit wide.
+Row four alone already occupies more than four thousand pixels.
+Now let each point choose a different size of cover.
+Give each successive point a tiny interval, shrinking fast enough to beat any budget.
+The camera required a common scale. Hausdorff dimension lets the scales vary.
+A Kakeya set must contain a unit segment in every direction.
+Could different parts of each segment hide at different scales?
+Sort a proposed cover by size. Somewhere, each direction must leave a substantial trace.
+A strong enough tube estimate converts those traces into a lower bound on cost.
+Open the lab to compare the rigid camera with the flexible cover.

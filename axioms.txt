@@ -1,0 +1,6 @@
+'ExampleLab.depth' depends on axioms: [propext, Quot.sound]
+'ExampleLab.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.scale_cost' does not depend on any axioms
+'ExampleLab.camera' depends on axioms: [propext]

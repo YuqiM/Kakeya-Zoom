@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The set that fools every zoom • Lab</title>
+<style>
+body{background:#faf8f1;color:#102741;font:18px/1.5 system-ui;margin:5vh auto;width:min(92%,960px)}
+h1{font: bold clamp(32px,5vw,51px)/1.1 Georgia;margin:.4em 0}
+small{font:bold 14px system-ui;color:#00716a;letter-spacing:.05em}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}
+canvas{width:100%;height:auto}
+section,figure{border-radius:14px;background:white;margin:0;padding:20px;box-shadow:0 4px 16px #1529440c}
+label,select,input{display:block;margin:10px 0;width:100%;accent-color:#075d91;font:inherit}
+input{margin:10px 0 25px}
+output{overflow-wrap:anywhere;font-weight:bold;display:block;color:#085a92}
+#answer{color:#b34022}
+pre{overflow-x:auto;font:15px/1.4 monospace}
+footer{padding-top:24px;font-size:15px}
+a{color:#075d91}
+@media(max-width:710px){main{grid-template-columns:100%}body{font-size:16px}figure{padding:6px}}
+</style>
+<small>JSP-000015 &nbsp; / &nbsp; INTERACTIVE EXPOSITION</small>
+<h1>The set that fools every zoom</h1>
+<p>Compare the number of occupied bins at a single pixel width to the cost of covering each point with its own interval. Bit depth m gives width 2^−m. The second slider controls only the variable cover. Which number can be made arbitrarily small?</p>
+<main><section><label id="order" for="n"></label><input id="n" type="range" min="1" max="49" value="16"><label id="power" for="e"></label><input id="e" type="range" min="1" max="14" value="4"><div aria-live="polite"><output id="metrics"></output><output id="answer"></output></div></section>
+<figure><canvas width="1120" height="710" aria-label="Pixel exponent versus bit depth"></canvas></figure></main>
+<pre id="table"></pre>
+<footer><a href="Essay.pdf">Read the derivation</a> · Yuqi Meng project · AI-assisted · v1.0.0</footer>
+<script id="math">
+function camera(m){
+ const k=Math.ceil(Math.sqrt(m));
+ // Sparser rows are nested dyadic grids on successively shorter intervals.
+ // On (2^(-j-1),2^(-j)] only grids through row j can contribute.
+ let N=2**(m-k)+1;
+ for(let j=1;j<k;j++){
+   const points=2**(j*j-j);
+   N+=points-Math.floor(points/2);
+ }
+ return {N,k,lower:2**(m-k)+1,exponent:Math.log2(N)/m}
+}
+</script>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'),blue='#085a92',red='#b34022',grid='#c6cfd7';
+ctx.scale(2,2);
+const read=id=>document.getElementById(id).value,show=(id,s)=>document.getElementById(id).textContent=s;
+function segment(a,b,col,w=2){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+function label(x,y,t){ctx.fillStyle='#152944';ctx.font='19px system-ui';ctx.fillText(t,x,y)}
+function render(){
+ctx.clearRect(0,0,560,355);
+const m=+read("n"),d=+read("e"),a=camera(m);
+show("order","Bit depth m = "+m);
+show("power","Flexible cover budget = 2^−"+d);
+show("metrics",a.N.toLocaleString("en-US")+" occupied pixels");
+show("answer","Box exponent ≈ "+a.exponent.toFixed(5));
+const pos=(n,y)=>[48+n*9.65,294-242*y];
+for(let i=0;i<=4;i++){segment(pos(1,i/4),pos(49,i/4),grid);label(4,pos(1,i/4)[1]+6,String(i/4))}
+for(let n=2;n<=49;n++){
+ segment(pos(n-1,camera(n-1).exponent),pos(n,camera(n).exponent),blue,2);
+ segment(pos(n-1,1-camera(n-1).k/(n-1)),pos(n,1-camera(n).k/n),red,2);
+}
+ctx.fillStyle=blue;ctx.beginPath();ctx.arc(...pos(m,a.exponent),6,0,2*Math.PI);ctx.fill();
+label(42,332,"Bit depth 1–49   /   blue exact   /   orange lower bound");
+show("table","Row "+a.k+" alone gives "+a.lower+" bins.\nVariable cover at s = 1/2, point j starts at 1\nLengths of first four intervals\n"+[1,2,3,4].map(j=>"2^−"+(2*(d+j))).join("   ")+"\nSum of all square roots = "+2**(-d));
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+render();
+</script></html>

@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Imagine a camera that counts how many pixels contain a point.
+
+00:00:07.000 --> 00:00:14.000
+At every fine enough zoom, our set looks almost one dimensional.
+
+00:00:14.000 --> 00:00:21.000
+Yet you could list every point, and its Hausdorff dimension is zero.
+
+00:00:21.000 --> 00:00:28.000
+Build the set from finite rows. Each row starts at zero.
+
+00:00:28.000 --> 00:00:35.000
+The next row is shorter, but the gaps shrink much faster.
+
+00:00:35.000 --> 00:00:42.000
+When the camera zooms in, a different row supplies the occupied pixels.
+
+00:00:42.000 --> 00:00:49.000
+Take pixels one sixty five thousand five hundred and thirty sixth of a unit wide.
+
+00:00:49.000 --> 00:00:56.000
+Row four alone already occupies more than four thousand pixels.
+
+00:00:56.000 --> 00:01:03.000
+Now let each point choose a different size of cover.
+
+00:01:03.000 --> 00:01:10.000
+Give each successive point a tiny interval, shrinking fast enough to beat any budget.
+
+00:01:10.000 --> 00:01:17.000
+The camera required a common scale. Hausdorff dimension lets the scales vary.
+
+00:01:17.000 --> 00:01:24.000
+A Kakeya set must contain a unit segment in every direction.
+
+00:01:24.000 --> 00:01:31.000
+Could different parts of each segment hide at different scales?
+
+00:01:31.000 --> 00:01:38.000
+Sort a proposed cover by size. Somewhere, each direction must leave a substantial trace.
+
+00:01:38.000 --> 00:01:45.000
+A strong enough tube estimate converts those traces into a lower bound on cost.
+
+00:01:45.000 --> 00:01:52.000
+Open the lab to compare the rigid camera with the flexible cover.
+
